@@ -23,7 +23,7 @@ export type NovaBacalla = {
   descripcio: string;
 };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://backend-examen-ivangarcia.onrender.com";
 
 /** Llistat de totes les varietats. */
 export async function getBacallans(): Promise<Bacalla[]> {

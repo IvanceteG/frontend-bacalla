@@ -21,7 +21,7 @@ npm install
 Crea un fitxer `.env.local` (o copia `.env.example`):
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:3001
+NEXT_PUBLIC_API_URL=https://backend-examen-ivangarcia.onrender.com
 ```
 
 En producció (Vercel), defineix `NEXT_PUBLIC_API_URL` al panell amb la URL

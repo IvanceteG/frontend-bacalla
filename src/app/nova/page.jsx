@@ -3,27 +3,25 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { crearBacalla, type NovaBacalla } from "@/lib/api";
+import { crearBacalla } from "@/lib/api";
 
 export default function NovaPage() {
   const router = useRouter();
-  const [form, setForm] = useState<NovaBacalla>({
+  const [form, setForm] = useState({
     nom: "",
     origen: "",
     tipus: "",
     descripcio: "",
   });
   const [enviant, setEnviant] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [okId, setOkId] = useState<number | null>(null);
+  const [error, setError] = useState(null);
+  const [okId, setOkId] = useState(null);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
     setOkId(null);
@@ -144,30 +142,13 @@ export default function NovaPage() {
       </form>
 
       <p className="mt-6 text-xs text-ocean-600 text-center">
-        Les dades es desen al backend Express en memòria — es perdran si el
-        servidor es reinicia.
+        Les dades es desen al backend connectat a MongoDB Atlas.
       </p>
     </div>
   );
 }
 
-function Field({
-  label,
-  name,
-  value,
-  onChange,
-  placeholder,
-  required,
-  help,
-}: {
-  label: string;
-  name: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  placeholder?: string;
-  required?: boolean;
-  help?: string;
-}) {
+function Field({ label, name, value, onChange, placeholder, required, help }) {
   return (
     <div>
       <label

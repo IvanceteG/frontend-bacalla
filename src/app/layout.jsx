@@ -1,18 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "Bacallà · Catàleg de varietats",
   description:
     "Catàleg de varietats de bacallà — origen, temporada i textura. Frontend Next.js connectat a l'API Express.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }) {
   return (
     <html lang="ca">
       <body className="font-sans antialiased text-ocean-950">
@@ -48,7 +43,7 @@ function Navbar() {
   );
 }
 
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+function NavLink({ href, children }) {
   return (
     <li>
       <Link
@@ -66,9 +61,7 @@ function Footer() {
     <footer className="border-t border-ocean-100 bg-white/50 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-ocean-700">
         <p>© {new Date().getFullYear()} Bacallà · Catàleg de varietats</p>
-        <p className="text-ocean-600">
-          Frontend Next.js · API Express
-        </p>
+        <p className="text-ocean-600">Frontend Next.js · API Express</p>
       </div>
     </footer>
   );

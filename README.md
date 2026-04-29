@@ -6,7 +6,7 @@ backend Express del catàleg de varietats de bacallà.
 ## Stack
 
 - Next.js 15 + React 18 (App Router, Server Components per defecte)
-- TypeScript
+- JavaScript
 - Tailwind CSS
 - `fetch` natiu (sense llibreries extra)
 
@@ -21,7 +21,7 @@ npm install
 Crea un fitxer `.env.local` (o copia `.env.example`):
 
 ```env
-NEXT_PUBLIC_API_URL=https://backend-examen-ivangarcia.onrender.com
+NEXT_PUBLIC_API_URL=http://localhost:3001
 ```
 
 En producció (Vercel), defineix `NEXT_PUBLIC_API_URL` al panell amb la URL
@@ -46,19 +46,19 @@ abans d'arrencar el frontend per veure dades reals.
 ```
 src/
 ├── app/
-│   ├── layout.tsx              Layout global (navbar + footer)
-│   ├── page.tsx                Landing
+│   ├── layout.jsx              Layout global (navbar + footer)
+│   ├── page.jsx                Landing
 │   ├── globals.css             Estils globals + Tailwind
 │   ├── bacalla/
-│   │   ├── page.tsx            Llistat del catàleg
-│   │   ├── loading.tsx         Skeleton de càrrega
+│   │   ├── page.jsx            Llistat del catàleg
+│   │   ├── loading.jsx         Skeleton de càrrega
 │   │   └── [id]/
-│   │       ├── page.tsx        Detall d'una varietat
-│   │       └── not-found.tsx   404 personalitzat
+│   │       ├── page.jsx        Detall d'una varietat
+│   │       └── not-found.jsx   404 personalitzat
 │   └── nova/
-│       └── page.tsx            Formulari de creació (Client Component)
+│       └── page.jsx            Formulari de creació (Client Component)
 └── lib/
-    └── api.ts                  Client de l'API (tipus + funcions fetch)
+    └── api.js                  Client de l'API (funcions fetch)
 ```
 
 ## Rutes

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getBacallans, type Bacalla } from "@/lib/api";
+import { getBacallans } from "@/lib/api";
 
 export const metadata = {
   title: "Catàleg · Bacallà",
@@ -7,8 +7,8 @@ export const metadata = {
 };
 
 export default async function BacallaListPage() {
-  let varietats: Bacalla[] = [];
-  let error: string | null = null;
+  let varietats = [];
+  let error = null;
 
   try {
     varietats = await getBacallans();
@@ -64,7 +64,7 @@ export default async function BacallaListPage() {
   );
 }
 
-function BacallaCard({ bacalla }: { bacalla: Bacalla }) {
+function BacallaCard({ bacalla }) {
   return (
     <Link
       href={`/bacalla/${bacalla.id}`}
@@ -116,13 +116,7 @@ function BacallaCard({ bacalla }: { bacalla: Bacalla }) {
   );
 }
 
-function Tag({
-  children,
-  variant = "ocean",
-}: {
-  children: React.ReactNode;
-  variant?: "ocean" | "sand";
-}) {
+function Tag({ children, variant = "ocean" }) {
   const styles =
     variant === "sand"
       ? "bg-sand-100 text-ocean-800 border-sand-200"
@@ -154,7 +148,7 @@ function EmptyState() {
   );
 }
 
-function ErrorState({ message }: { message: string }) {
+function ErrorState({ message }) {
   return (
     <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center">
       <div className="text-4xl mb-3">⚠️</div>

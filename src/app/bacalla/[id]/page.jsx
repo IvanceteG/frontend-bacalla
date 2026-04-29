@@ -2,11 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBacalla } from "@/lib/api";
 
-type Props = {
-  params: Promise<{ id: string }>;
-};
-
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }) {
   const { id } = await params;
   const b = await getBacalla(id).catch(() => null);
   return {
@@ -14,7 +10,7 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default async function BacallaDetailPage({ params }: Props) {
+export default async function BacallaDetailPage({ params }) {
   const { id } = await params;
   const bacalla = await getBacalla(id);
 
@@ -96,15 +92,7 @@ export default async function BacallaDetailPage({ params }: Props) {
   );
 }
 
-function DataCard({
-  label,
-  value,
-  icon,
-}: {
-  label: string;
-  value: string;
-  icon: string;
-}) {
+function DataCard({ label, value, icon }) {
   return (
     <div className="bg-ocean-50/50 border border-ocean-100 rounded-xl p-5 flex items-center gap-4">
       <div className="text-2xl">{icon}</div>

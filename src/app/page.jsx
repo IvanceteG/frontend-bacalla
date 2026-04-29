@@ -156,7 +156,7 @@ export default async function HomePage() {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ label, value }) {
   return (
     <div className="flex items-center justify-between">
       <span className="text-ocean-600 font-medium">{label}</span>
@@ -165,15 +165,7 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Feature({
-  icon,
-  title,
-  text,
-}: {
-  icon: string;
-  title: string;
-  text: string;
-}) {
+function Feature({ icon, title, text }) {
   return (
     <div className="bg-white rounded-2xl p-7 shadow-card border border-ocean-100 hover:border-ocean-300 hover:-translate-y-1 transition-all">
       <div className="text-3xl mb-4">{icon}</div>
